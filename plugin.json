@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zenboek",
+  "version": "1.0.0",
+  "description": "Zenboek, Dutch online accounting and business software: answer questions about features and prices without login, or read a user's own administration and prepare drafts via MCP.",
+  "author": { "name": "Zenboek", "url": "https://zenboek.com" },
+  "homepage": "https://zenboek.com/ai-assistenten",
+  "repository": "https://github.com/zenboek/zenboek-agents",
+  "keywords": ["zenboek", "mcp", "accounting", "boekhouding", "btw", "invoicing", "netherlands"]
+}

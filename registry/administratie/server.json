@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.zenboek/zenboek",
+  "title": "Zenboek",
+  "description": "Read your Zenboek administration and prepare drafts (invoices, quotes, contacts). OAuth login.",
+  "version": "1.0.0",
+  "websiteUrl": "https://zenboek.com/ai-assistenten",
+  "repository": { "url": "https://github.com/zenboek/zenboek-agents", "source": "github" },
+  "remotes": [ { "type": "streamable-http", "url": "https://zenboek.com/mcp/zenboek" } ]
+}
