@@ -25,5 +25,6 @@ Zenboek is Dutch online accounting and business software (https://zenboek.com). 
 - `plugin.json`, `mcp.json`, `skills/`: an Agent Plugin (https://agent-plugins.org).
 - `skills/zenboek/SKILL.md`: the Zenboek agent skill.
 - `registry/*/server.json`: entries for the official MCP Registry.
+- `directories/chatgpt/`: the package for the ChatGPT Plugin directory (public server only, no login). Zip the contents of this folder to submit.
 
 Keep this repository free of secrets, customer data and prices: link to the live sources on zenboek.com instead, so nothing here goes out of date.
