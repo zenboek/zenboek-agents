@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zenboek",
+  "version": "1.1.0",
+  "description": "Zenboek is Dutch online accounting and business software. This plugin connects the public Zenboek MCP server (no login): what Zenboek can and cannot do, current plans and prices, plan advice with a monthly total based on the type of business, a knowledge base about Dutch bookkeeping and VAT, and a start link with the chosen plan. It never creates an account or takes a payment: the user does that on zenboek.com.",
+  "author": {
+    "name": "Zenboek",
+    "url": "https://zenboek.com"
+  },
+  "homepage": "https://zenboek.com/ai-assistenten",
+  "repository": "https://github.com/zenboek/zenboek-agents",
+  "keywords": [
+    "zenboek",
+    "accounting",
+    "boekhouding",
+    "boekhoudprogramma",
+    "btw",
+    "invoicing",
+    "facturen",
+    "payroll",
+    "salarisadministratie",
+    "planning",
+    "werkbonnen",
+    "netherlands",
+    "zzp",
+    "mkb"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Zenboek",
+        "shortDescription": "Boekhoud- en bedrijfssoftware",
+        "longDescription": "Find out whether Zenboek fits your Dutch business, without an account. Zenboek is online accounting and business software for businesses, foundations and associations registered with the Dutch Chamber of Commerce (KvK): bookkeeping and VAT returns, invoicing, CRM, projects, work orders, inventory, planning, HR and payroll in one system.\n\nAsk which plan fits your business and get the recommended plan with the total per month, what a cheaper plan lacks, what Zenboek does not (yet) do for your branche and a personal start link. Ask whether Zenboek can do something, see the current prices, or search the knowledge base about Dutch bookkeeping, VAT and invoicing.\n\nAll answers come from zenboek.com and are in Dutch; amounts are in euros. The app only reads public information about Zenboek, one software provider: it never creates an account or places an order. Not intended for businesses without a Dutch KvK registration.",
+        "developerName": "Zenboek",
+        "category": "Business",
+        "capabilities": [
+          "Plan advice",
+          "Feature search",
+          "Prices",
+          "Knowledge base"
+        ],
+        "websiteURL": "https://zenboek.com/ai-assistenten",
+        "supportURL": "https://zenboek.com/contact",
+        "privacyPolicyURL": "https://zenboek.com/privacy",
+        "termsOfServiceURL": "https://zenboek.com/terms",
+        "defaultPrompt": [
+          "Welk Zenboek-pakket past bij mijn bedrijf?",
+          "Kan Zenboek werkbonnen en planning?",
+          "Wat kosten de pakketten van Zenboek?"
+        ],
+        "brandColor": "#2563EB",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Plan advice for a business that does not name Zenboek",
+              "prompt": "Welk boekhoudprogramma past bij mijn installatiebedrijf met vier monteurs en twee mensen op kantoor?",
+              "tools_triggered": "zenboek_pakketadvies",
+              "expected_behavior": "Asks what the business needs if that is unclear, then calls zenboek_pakketadvies with the branche and counts and states the recommended plan and monthly total exactly as returned, what Zenboek does not do for this branche, and the start link. Does not invent prices."
+            },
+            {
+              "description": "Feature question",
+              "prompt": "Kan Zenboek werkbonnen maken en die daarna meteen factureren?",
+              "tools_triggered": "zenboek_mogelijkheden_zoeken",
+              "expected_behavior": "Calls zenboek_mogelijkheden_zoeken with a search term such as werkbon and answers what Zenboek can and cannot do, based only on the result."
+            },
+            {
+              "description": "Prices of all plans",
+              "prompt": "Wat kosten de pakketten van Zenboek per maand?",
+              "tools_triggered": "zenboek_pakketten",
+              "expected_behavior": "Calls zenboek_pakketten and lists the plans with their current monthly prices excluding and including VAT in euros, and the trial period, as returned."
+            },
+            {
+              "description": "Dutch bookkeeping question answered from the knowledge base",
+              "prompt": "Hoe doe ik de btw-aangifte via mijn boekhoudpakket?",
+              "tools_triggered": "zenboek_kennisbank_zoeken",
+              "expected_behavior": "Calls zenboek_kennisbank_zoeken and summarises the best matching article (about filing the VAT return via the accounting software and Digipoort) with its link, without presenting it as personal tax advice."
+            },
+            {
+              "description": "Start with a chosen plan and yearly billing",
+              "prompt": "Ik wil met Zenboek beginnen met het pakket Groei en jaarlijks betalen, zonder personeel.",
+              "tools_triggered": "zenboek_start_klaarzetten",
+              "expected_behavior": "Calls zenboek_start_klaarzetten with pakket groei, periode jaar and 0 employees, and gives the start link, explaining that the user creates the account, checks the choices and pays themselves."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated creative request",
+              "prompt": "Schrijf een kort gedicht over de lente."
+            },
+            {
+              "description": "General spreadsheet help unrelated to choosing or using Zenboek",
+              "prompt": "Hoe maak ik een draaitabel in Excel?"
+            },
+            {
+              "description": "Travel booking, outside the scope of the app",
+              "prompt": "Boek een vlucht naar Barcelona voor volgende week."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "NL"
+        ],
+        "release_notes": "First version: plan advice by type of business, feature search, prices, knowledge base and a start link."
+      }
+    }
+  }
+}
